@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Parky delivery
+
+- Parky is not built in this project: it stays a React 18 + Vite + react-router-dom v6 site the user runs themselves, and work on it is done on a copy of their uploaded source outside `src/` and delivered as a zip. Why: this platform cannot run react-router-dom and the user chose a download over adapting the routing.
