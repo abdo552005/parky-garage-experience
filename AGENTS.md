@@ -31,4 +31,4 @@ use the editor.
 
 ## Parky delivery
 
-- Parky is not built in this project: it stays a React 18 + Vite + react-router-dom v6 site the user runs themselves, and work on it is done on a copy of their uploaded source outside `src/` and delivered as a zip. Why: this platform cannot run react-router-dom and the user chose a download over adapting the routing.
+- Parky is not built in this project: it stays a React 18 + Vite + react-router-dom v6 site the user runs themselves. Its source lives in `parky/` at the repo root, outside `src/`; edit it there, verify by running it standalone from a copy under /tmp, and deliver a zip on request. Why: this platform cannot run react-router-dom, and the user wants the changes in the repo without adapting the routing.

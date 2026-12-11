@@ -1,0 +1,5 @@
+/* اللاياوت نفسه من .join (JoinForm.css) — هنا بس الإضافات */
+.greq__hint { display: block; margin-top: 12px; font-size: 9px; color: var(--muted); }
+.greq__done .success__card { background: var(--cream-2); box-shadow: 0 10px 30px rgba(92, 26, 48, 0.08); padding: 40px 24px; }
+
+.join .field input[type="date"] { font-family: inherit; min-height: 30px; }

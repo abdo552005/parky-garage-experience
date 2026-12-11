@@ -1,0 +1,248 @@
+.hero {
+  position: relative;
+  background: var(--wine-800);
+  color: #fff;
+  padding: 56px 0 76px;
+  overflow: hidden;
+}
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ---------- blobs (خلفية متحركة) ---------- */
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.hero__blob--1 {
+  width: 320px; height: 320px;
+  background: #b0476a;
+  top: -80px; inset-inline-start: -60px;
+  animation: blobDrift 14s ease-in-out infinite;
+}
+.hero__blob--2 {
+  width: 260px; height: 260px;
+  background: var(--pink);
+  bottom: -90px; inset-inline-end: 8%;
+  opacity: 0.18;
+  animation: blobDrift 18s ease-in-out infinite reverse;
+}
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, 30px) scale(1.12); }
+  66%      { transform: translate(-30px, 50px) scale(0.94); }
+}
+
+/* ---------- text ---------- */
+.hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.hero__item { animation: fadeUp 0.7s ease both; animation-delay: var(--d, 0s); }
+.hero__line {
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--pink);
+  transform-origin: right;
+  animation: growX 0.8s ease both;
+}
+[dir="ltr"] .hero__line { transform-origin: left; }
+.hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.3; }
+.hero p { font-size: 15px; color: #ecd3da; max-width: 440px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+/* ---------- card ---------- */
+.hero__visual { display: flex; justify-content: center; }
+.hero__tilt {
+  width: 100%;
+  max-width: 480px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.hero__card {
+  background: var(--wine-900);
+  border-radius: 22px;
+  padding: 18px;
+  position: relative;
+  aspect-ratio: 1 / 1.14;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.overview {
+  position: relative;
+  z-index: 3;
+  background: var(--cream-2);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px;
+  width: 64%;
+  margin-inline-start: auto;
+  animation: floatY 5s ease-in-out infinite;
+}
+.overview__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 8px; }
+.overview__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.overview__stats div { background: #fff; border-radius: 8px; padding: 6px 2px; }
+.overview__stats strong { display: block; font-size: 16px; color: var(--wine-700); line-height: 1.3; }
+.overview__stats small { display: block; font-size: 9.5px; line-height: 1.25; color: var(--muted); padding-inline: 2px; }
+.overview__slots { display: flex; gap: 4px; margin-top: 8px; }
+.slot { flex: 1; height: 14px; border-radius: 3px; background: var(--pink); animation: pulseDot 2.4s ease-in-out infinite; }
+.slot--warm { background: #f9dcc3; }
+
+/* ---------- realistic smart-parking scene ---------- */
+.parking {
+  position: absolute;
+  inset: 22% 2% 13% 2%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center, #642238 0%, var(--wine-900) 78%);
+}
+
+.parking__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.28));
+  transform-origin: center;
+  animation: parkingSceneIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+             parkingSceneFloat 6s ease-in-out 1.1s infinite;
+  will-change: transform;
+}
+
+.hero__note {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  background: var(--cream-2);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  animation: floatY 6s ease-in-out infinite reverse;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+
+@keyframes parkingSceneIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes parkingSceneFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-5px) scale(1.008); }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero { padding: 36px 0 56px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 34px; }
+  .hero__text { align-items: flex-start; }
+  .hero__tilt { max-width: 440px; }
+}
+@media (max-width: 480px) {
+  .hero__cta .btn { flex: 1 1 auto; text-align: center; }
+  .hero__card { padding: 12px; border-radius: 18px; }
+  .overview { width: 72%; padding: 9px; }
+  .overview__stats small { font-size: 8.5px; }
+  .hero__note { font-size: 11px; padding: 9px 12px; }
+  .parking { inset: 25% 1% 16% 1%; }
+}
+@media (hover: none) {
+  .hero__tilt { transform: none; }
+}
+
+/* ==========================================================
+   Motion & imagery pass — إضافات حركة وصور فقط
+   (بدون تغيير ألوان / مسافات / Layout)
+   ========================================================== */
+
+/* دخول متتابع أنعم للبادچ والعنوان والنص والأزرار */
+.hero__item { animation: heroIn 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* البلوبز: طفو أبطأ وأهدى */
+.hero__blob--1 { animation: blobFloat 24s ease-in-out infinite; }
+.hero__blob--2 { animation: blobFloat 30s ease-in-out -8s infinite reverse; }
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(34px, 22px) scale(1.08); }
+  50%      { transform: translate(10px, 46px) scale(1.14); }
+  75%      { transform: translate(-28px, 24px) scale(0.96); }
+}
+
+/* خانات الجراج: نبض + طفو خفيف */
+.slot { animation: slotFloat 2.8s ease-in-out infinite; }
+@keyframes slotFloat {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50%      { opacity: 0.55; transform: translateY(-2px); }
+}
+
+/* لمعة هادية بتعدّي على الزرار الأساسي كل شوية */
+.hero__cta .btn--pink::after { animation: heroShimmer 4.8s ease-in-out 1.8s infinite; }
+@keyframes heroShimmer {
+  0%, 62% { transform: translateX(-120%); }
+  100%    { transform: translateX(120%); }
+}
+
+/* صور ديكور طايرة حوالين الكارت (absolute — مابتغيرش حجم الكارت) */
+.hero__deco {
+  position: absolute;
+  z-index: 5;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 16px rgba(46, 16, 25, 0.45));
+  --flip: 1;
+}
+[dir="rtl"] .hero__deco { --flip: -1; }
+.hero__deco--car {
+  width: 24%;
+  top: 1.5%;
+  inset-inline-start: 4%;
+  animation: decoFloatA 6.5s ease-in-out infinite;
+}
+.hero__deco--phone {
+  width: 17%;
+  top: 37%;
+  inset-inline-end: -7%;
+  animation: decoFloatB 7.5s ease-in-out -2s infinite;
+}
+@keyframes decoFloatA {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scaleX(var(--flip)); }
+  50%      { transform: translateY(-7px) rotate(2deg) scaleX(var(--flip)); }
+}
+@keyframes decoFloatB {
+  0%, 100% { transform: translateY(0) rotate(3deg) scaleX(var(--flip)); }
+  50%      { transform: translateY(-9px) rotate(-2deg) scaleX(var(--flip)); }
+}
+@media (max-width: 860px) {
+  .hero__deco--phone { inset-inline-end: -2%; }
+}
+@media (max-width: 480px) {
+  .hero__deco--phone { width: 15%; inset-inline-end: -1%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__deco--car { transform: scaleX(var(--flip)); }
+  .hero__deco--phone { transform: rotate(3deg) scaleX(var(--flip)); }
+  .hero__deco, .slot, .hero__blob, .hero__cta .btn--pink::after { animation: none; }
+}

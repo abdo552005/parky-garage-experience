@@ -1,0 +1,84 @@
+.faq { background: var(--cream-2); padding: 48px 0 70px; }
+.faq__inner { max-width: 520px; }
+.faq h2 { font-size: 22px; text-align: center; margin-bottom: 18px; }
+
+.faq__list { display: flex; flex-direction: column; gap: 8px; }
+
+.faq__item {
+  background: #faf1e4;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.faq__item:hover { background: #f6ead9; }
+.faq__item.is-open { background: #fff; box-shadow: 0 8px 20px rgba(92, 26, 48, 0.1); }
+
+.faq__q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: start;
+}
+
+/* علامة + بتتحول لـ × */
+.faq__plus {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+.faq__plus::before,
+.faq__plus::after {
+  content: "";
+  position: absolute;
+  background: var(--wine-700);
+  border-radius: 2px;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+.faq__plus::after { transform: translateY(-50%) rotate(90deg); transition: transform 0.35s ease; }
+.faq__item.is-open .faq__plus { transform: rotate(135deg); }
+
+/* فتح/قفل ناعم بدون ما نحتاج نعرف الارتفاع */
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.faq__a p {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 14px;
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.3s ease, padding 0.35s ease;
+}
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__item.is-open .faq__a p { padding: 0 14px 12px; opacity: 1; }
+
+/* ==========================================================
+   Motion & imagery pass — إضافات حركة وصور فقط
+   (بدون تغيير ألوان / مسافات / Layout)
+   ========================================================== */
+
+/* فتح/قفل أنعم للارتفاع والشفافية + دوران أنضف لعلامة + */
+.faq__item { transition: background 0.35s ease, box-shadow 0.45s ease; }
+.faq__a { transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq__a p {
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq__item.is-open .faq__a p {
+  transform: none;
+  transition: opacity 0.4s ease 0.1s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq__plus { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
