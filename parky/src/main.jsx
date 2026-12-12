@@ -8,10 +8,10 @@ import "./styles/responsive.css"; // لازم يفضل آخر import عشان ي
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/parky-garage-experience>
       <LangProvider>
         <App />
       </LangProvider>
-    </BrowserRouter basename="/parky-garage-experience">
+    </BrowserRouter">
   </React.StrictMode>
 );
