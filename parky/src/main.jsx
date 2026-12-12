@@ -12,6 +12,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <LangProvider>
         <App />
       </LangProvider>
-    </BrowserRouter>
+    </<BrowserRouter basename="/parky-garage-experience">>
   </React.StrictMode>
 );
